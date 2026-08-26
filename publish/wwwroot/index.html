@@ -2,33 +2,25 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Acervo digital do projeto CBTSWE2">
-  <title>Folium — Acervo digital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBTSWE2 TP01 - Command</title>
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-  <header class="nav shell">
-    <a class="brand" href="/" aria-label="Folium, início"><span>F</span> Folium</a>
-    <nav aria-label="Navegação principal"><a href="#acervo">Acervo</a><a href="#rotas">Rotas</a><button class="btn btn-small" data-open>Adicionar livro</button></nav>
-  </header>
-  <main>
-    <section class="hero shell">
-      <div><p class="eyebrow">Biblioteca de engenharia de software</p><h1>Ideias que merecem<br><em>continuar circulando.</em></h1><p class="lede">Um acervo enxuto para grandes referências. Explore autores, estoque e as rotas construídas em ASP.NET Core.</p><div class="hero-actions"><a class="btn" href="#acervo">Explorar acervo</a><a class="text-link" href="/livro/ApresentarLivro">Ver livro em destaque →</a></div></div>
-      <aside class="quote"><span class="quote-mark">“</span><blockquote>Um bom código é como uma boa história: claro, intencional e feito para ser relido.</blockquote><p>Seleção Folium · 2026</p></aside>
-    </section>
-    <section class="stats shell" aria-label="Resumo do acervo"><div><strong id="book-count">—</strong><span>títulos</span></div><div><strong id="author-count">—</strong><span>autores</span></div><div><strong id="stock-count">—</strong><span>exemplares</span></div><div><strong>4</strong><span>rotas acadêmicas</span></div></section>
-    <section class="catalog shell" id="acervo"><div class="section-head"><div><p class="eyebrow">Curadoria essencial</p><h2>Nosso acervo</h2></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar título ou autor" aria-label="Buscar no acervo"></label></div><div class="book-grid" id="books" aria-live="polite"><p class="loading">Abrindo as estantes…</p></div></section>
-    <section class="routes shell" id="rotas"><div><p class="eyebrow">Requisitos do projeto</p><h2>Quatro rotas,<br>um mesmo livro.</h2><p>Respostas diretas para inspecionar cada método da entidade e uma apresentação HTML completa.</p></div><div class="route-list"><a href="/livro/nome"><code>GET</code><span><b>/livro/nome</b><small>Nome do livro</small></span><i>↗</i></a><a href="/livro/tostring"><code>GET</code><span><b>/livro/tostring</b><small>Resultado de ToString()</small></span><i>↗</i></a><a href="/livro/autores"><code>GET</code><span><b>/livro/autores</b><small>Resultado de GetAuthorNames()</small></span><i>↗</i></a><a href="/livro/ApresentarLivro"><code>HTML</code><span><b>/livro/ApresentarLivro</b><small>Livro e lista de autores</small></span><i>↗</i></a></div></section>
-  </main>
-  <footer class="shell"><a class="brand" href="/"><span>F</span> Folium</a><p>CBTSWE2 · ASP.NET Core · IFSP Cubatão</p><p>Construído para aprender.</p></footer>
+  <main class="page">
+    <p class="subject">CBTSWE2 - Trabalho Pratico 01</p>
+    <h1>Projeto Command</h1>
+    <p class="team">Matheus Correia de Franca e Davi Leite Coelho</p>
 
-  <dialog id="book-dialog"><form id="book-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">Novo título</p><h2>Adicionar ao acervo</h2></div><button class="icon-btn" type="button" data-close aria-label="Fechar">×</button></div><div class="form-grid"><label class="wide">Nome do livro<input name="name" required minlength="2" maxlength="160" placeholder="Ex.: Refactoring"></label><label>Preço (R$)<input name="price" required type="number" min="0" step="0.01" placeholder="99,90"></label><label>Quantidade<input name="qty" required type="number" min="0" step="1" placeholder="10"></label></div><div class="authors-head"><h3>Autores</h3><button class="text-button" type="button" id="add-author">+ Adicionar autor</button></div><div id="author-fields"></div><p class="form-error" id="form-error" role="alert"></p><button class="btn submit" type="submit">Salvar no acervo</button></form></dialog>
-  <template id="author-template"><fieldset class="author-fields"><label>Nome<input data-field="name" required minlength="2" placeholder="Nome completo"></label><label>E-mail<input data-field="email" required type="email" placeholder="autor@email.com"></label><label>Gênero<select data-field="gender"><option value="N">Não informar</option><option value="F">Feminino</option><option value="M">Masculino</option><option value="O">Outro</option></select></label><button class="remove-author" type="button" aria-label="Remover autor">×</button></fieldset></template>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="/js/app.js" defer></script>
+    <section>
+      <h2>Rotas solicitadas</h2>
+      <nav class="routes" aria-label="Rotas do trabalho">
+        <a href="/livro/nome">/livro/nome</a>
+        <a href="/livro/tostring">/livro/tostring</a>
+        <a href="/livro/autores">/livro/autores</a>
+        <a href="/livro/ApresentarLivro">/livro/ApresentarLivro</a>
+      </nav>
+    </section>
+  </main>
 </body>
 </html>

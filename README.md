@@ -1,43 +1,44 @@
-# CBTSWE2 — Trabalho Prático 01
+# CBTSWE2 - Trabalho Pratico 01
 
-Aplicação Command em ASP.NET Core que modela livros com múltiplos autores, persiste o acervo em SQLite e hospeda uma interface web responsiva.
+Dupla: Matheus Correia de Franca e Davi Leite Coelho
 
-## Executar
+Projeto `Command` desenvolvido conforme o PDF `CBTSWE2_TP_01.pdf`, seguindo a estrutura simples apresentada no repositorio de referencia: classes `Author`, `Book`, teste demonstrativo no prompt, repositorio CSV e hospedagem web no proprio projeto.
 
-Requer o .NET SDK 9.
+## Estrutura
 
-```powershell
-dotnet restore
-dotnet run --project Command
-```
-
-Abra o endereço informado no prompt (normalmente `http://localhost:5000`). O banco é criado automaticamente em `Command/data/library.db` e recebe dois livros iniciais.
+- `Command/Domain/Author.cs`: entidade `Author`.
+- `Command/Domain/Book.cs`: entidade `Book` com os construtores e metodos pedidos.
+- `Command/TesteBook.cs`: classe de teste demonstrativa com livro de mais de um autor.
+- `Command/Data/livros.csv`: repositorio de dados em arquivo CSV.
+- `Command/Data/BookRepository.cs`: leitura do livro a partir do CSV.
+- `Command/Program.cs`: executa o teste no prompt e hospeda a aplicacao web.
 
 ## Rotas solicitadas
 
-| Rota | Resposta |
+| Rota | Retorno |
 |---|---|
 | `/livro/nome` | Nome do livro |
 | `/livro/tostring` | Resultado de `ToString()` |
 | `/livro/autores` | Resultado de `GetAuthorNames()` |
-| `/livro/ApresentarLivro` | Página HTML com o livro e seus autores |
+| `/livro/ApresentarLivro` | Pagina HTML com o nome do livro e a lista de autores |
 
-A interface usa ainda a API `/api/books` para listar, cadastrar e excluir títulos.
+## Executar
 
-## Testes e produto final
+```powershell
+dotnet run --project Command
+```
+
+Ao iniciar, o prompt apresenta a demonstracao dos metodos da classe `Book` e depois informa as rotas disponiveis.
+
+## Testar
 
 ```powershell
 dotnet test
-dotnet publish Command -c Release -r win-x64 --self-contained false -o publish
-./publish/Command.exe
 ```
 
-`BookTests` instancia um livro com mais de um autor e demonstra todos os métodos pedidos no diagrama. `BookRepositoryTests` verifica a persistência do agregado.
+## Gerar executavel
 
-## Estrutura
-
-- `Command/Domain`: entidades `Book` e `Author`.
-- `Command/Data`: Entity Framework Core, SQLite e repositório.
-- `Command/Contracts`: contrato validável de cadastro.
-- `Command/wwwroot`: interface, estilos e comportamento do catálogo.
-- `Command.Tests`: testes de domínio e persistência.
+```powershell
+dotnet publish Command -c Release -r win-x64 --self-contained false -o publish
+.\publish\Command.exe
+```

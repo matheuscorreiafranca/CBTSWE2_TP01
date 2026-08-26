@@ -1,22 +1,63 @@
 using Command.Domain;
-using Microsoft.EntityFrameworkCore;
 
 namespace Command.Data;
 
-public interface IBookRepository
+public sealed class BookRepository
 {
-    Task<IReadOnlyList<Book>> GetAllAsync(CancellationToken cancellationToken = default);
-    Task<Book?> GetAsync(int id, CancellationToken cancellationToken = default);
-    Task<Book> GetFeaturedAsync(CancellationToken cancellationToken = default);
-    Task<Book> AddAsync(Book book, CancellationToken cancellationToken = default);
-    Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
-}
+    private readonly string _csvPath;
 
-public sealed class BookRepository(LibraryDbContext db) : IBookRepository
-{
-    public async Task<IReadOnlyList<Book>> GetAllAsync(CancellationToken cancellationToken = default) => await db.Books.Include(book => book.Authors).AsNoTracking().OrderBy(book => book.Name).ToListAsync(cancellationToken);
-    public Task<Book?> GetAsync(int id, CancellationToken cancellationToken = default) => db.Books.Include(book => book.Authors).FirstOrDefaultAsync(book => book.Id == id, cancellationToken);
-    public async Task<Book> GetFeaturedAsync(CancellationToken cancellationToken = default) => await db.Books.Include(book => book.Authors).AsNoTracking().OrderBy(book => book.Id).FirstAsync(cancellationToken);
-    public async Task<Book> AddAsync(Book book, CancellationToken cancellationToken = default) { db.Books.Add(book); await db.SaveChangesAsync(cancellationToken); return book; }
-    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default) { var book = await GetAsync(id, cancellationToken); if (book is null) return false; db.Books.Remove(book); await db.SaveChangesAsync(cancellationToken); return true; }
+    public BookRepository(IWebHostEnvironment environment)
+    {
+        _csvPath = Path.Combine(environment.ContentRootPath, "Data", "livros.csv");
+    }
+
+    public Book GetBook()
+    {
+        if (!File.Exists(_csvPath))
+        {
+            throw new FileNotFoundException("Arquivo CSV nao encontrado.", _csvPath);
+        }
+
+        var line = File.ReadLines(_csvPath)
+            .Skip(1)
+            .FirstOrDefault(row => !string.IsNullOrWhiteSpace(row));
+
+        if (line is null)
+        {
+            throw new InvalidOperationException("O arquivo CSV nao possui livros cadastrados.");
+        }
+
+        return ParseBook(line);
+    }
+
+    private static Book ParseBook(string line)
+    {
+        var columns = line.Split(';');
+        if (columns.Length != 4)
+        {
+            throw new FormatException("Formato esperado: nome;preco;quantidade;autor|email|genero,autor|email|genero");
+        }
+
+        var authors = columns[3]
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(ParseAuthor)
+            .ToArray();
+
+        return new Book(
+            columns[0],
+            authors,
+            double.Parse(columns[1], System.Globalization.CultureInfo.InvariantCulture),
+            int.Parse(columns[2], System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    private static Author ParseAuthor(string value)
+    {
+        var parts = value.Split('|', StringSplitOptions.TrimEntries);
+        if (parts.Length != 3)
+        {
+            throw new FormatException("Formato esperado para autor: nome|email|genero");
+        }
+
+        return new Author(parts[0], parts[1], parts[2][0]);
+    }
 }

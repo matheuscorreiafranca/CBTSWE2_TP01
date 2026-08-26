@@ -4,7 +4,8 @@ namespace Command.Tests;
 
 public sealed class BookTests
 {
-    private static Book CreateBook() => new("The Pragmatic Programmer", [
+    private static Book CreateBook() => new("The Pragmatic Programmer",
+    [
         new Author("David Thomas", "dave@example.com", 'M'),
         new Author("Andrew Hunt", "andy@example.com", 'M')
     ], 99.90, 5);
@@ -15,7 +16,7 @@ public sealed class BookTests
         var book = CreateBook();
 
         Assert.Equal("The Pragmatic Programmer", book.GetName());
-        Assert.Equal(2, book.GetAuthors().Count);
+        Assert.Equal(2, book.GetAuthors().Length);
         Assert.Equal(99.90, book.GetPrice());
         Assert.Equal(5, book.GetQty());
 
